@@ -1,26 +1,258 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  body {
+    /* Updated background to pure black for HEAVN style */
+    background-color: #000000;
+    color: #f3f4f6;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Override body color for specific sections */
+  .pitch, .day {
+    color: #000000;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Added global sun animation styles */
+.sun-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sun {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ffe55c 0%, #ffd23f 30%, #ffc700 60%, rgba(255, 199, 0, 0) 100%);
+  filter: blur(2px);
+  box-shadow: 0 0 200px rgba(255, 229, 92, 0.8), 0 0 400px rgba(255, 210, 63, 0.5), 0 0 600px rgba(255, 199, 0, 0.3);
+
+  /* Initial position: top center of screen */
+  top: -400px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* Animation ready */
+  transition: all 0.3s ease-out;
+  will-change: transform, width, height, background;
+}
+
+/* Hero Section Styles */
+.hero {
+  height: 100vh !important; /* Updated height to 100vh */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  /* Added overflow hidden to prevent content bleeding */
+  overflow: hidden;
+  z-index: 100; /* Much higher z-index to cover other sections */
+}
+
+.hero-image-container {
+  position: relative;
+  width: 60vw;
+  height: 60vh;
+  min-height: 400px;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 2rem;
+}
+
+/* Pitch Section Styles */
+.pitch {
+  height: 150vh;
+  position: relative;
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+  /* Added margin-top to ensure clear separation from hero section */
+  margin-top: 0;
+  z-index: 1; /* Reduced z-index to ensure Hero section covers it */
+}
+
+.pitch-content {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  z-index: 2; /* Reduced z-index to be below Hero section */
+}
+
+.pitch-headline {
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 900;
+  color: black;
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.3s ease-out;
+}
+
+.pitch-subtext {
+  font-size: 1.5rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.3s ease-out;
+}
+
+/* Day Section Styles */
+.day {
+  height: 500vh;
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.day-timeline {
+  position: fixed;
+  top: 50px;
+  right: 50px;
+  z-index: 100;
+}
+
+.current-time {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333333;
+  text-shadow: 0 0 20px rgba(51, 51, 51, 0.2);
+}
+
+.day-slides {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.day-slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 1s ease-out;
+}
+
+.day-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding: 10vh 10vw;
+  height: 100%;
+  align-items: center;
+}
+
+/* Added responsive design for mobile */
+@media (max-width: 768px) {
+  .sun {
+    width: 400px;
+    height: 400px;
+  }
+
+  .slide-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+    padding: 5vh 5vw;
+  }
+
+  .current-time {
+    font-size: 2rem;
+  }
+
+  .day-timeline {
+    top: 20px;
+    right: 20px;
+  }
+
+  /* 모바일에서 Hero 이미지 크기 조정 */
+  .hero-image-container {
+    width: 80vw !important;
+    height: 35vh !important;
+  }
+
+  .hero-content {
+    padding: 1rem;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a4a6a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6a6a8a;
+}
+
+/* Performance optimizations */
+.w-layout-vflex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sun {
+    transition: none !important;
+  }
+}
+
+/* Updated time indicator to be hidden by default */
+.time-indicator {
+  position: fixed;
+  top: 50px;
+  right: 50px;
+  z-index: 100;
+  display: none; /* 기본적으로 완전히 숨김 */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.time-indicator.active {
+  display: block;
+  opacity: 1;
 }
