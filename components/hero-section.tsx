@@ -36,7 +36,7 @@ export default function HeroSection() {
             >
               {!imageError1 && (
                 <Image
-                  src="/placeholder.svg?height=600&width=800"
+                  src="https://placehold.co/600x800"
                   alt=""
                   fill
                   className="rounded-2xl object-cover"
@@ -59,7 +59,7 @@ export default function HeroSection() {
             >
               {!imageError2 && (
                 <Image
-                  src="/placeholder.svg?height=600&width=800"
+                  src="https://placehold.co/600x800"
                   alt=""
                   fill
                   className="rounded-2xl object-cover"
@@ -82,7 +82,7 @@ export default function HeroSection() {
             >
               {!imageError3 && (
                 <Image
-                  src="/placeholder.svg?height=600&width=800"
+                  src="https://placehold.co/600x800"
                   alt=""
                   fill
                   className="rounded-2xl object-cover"
